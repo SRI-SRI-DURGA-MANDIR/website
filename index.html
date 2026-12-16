@@ -1,160 +1,404 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Sri Sri Durga Bari | শ্রী শ্রী দুর্গা বাড়ি</title>
-<link rel="canonical" href="https://sri-sri-durga-mandir.github.io/website/">
-<meta name="description" content="শ্রী শ্রী দুর্গা বাড়ি, মালাকার পট্টি, শিলচর, অসমের অফিসিয়াল ওয়েবসাইট। মা দুর্গার আশীর্বাদ, মন্ত্র, দর্শন, পূজা, উৎসব ও মন্দিরের তথ্য জানুন।">
+
+<link rel="canonical" href="https://sri-sri-durga-mandir.github.io/">
+
+<meta name="description" content="শ্রী শ্রী দুর্গা বাড়ি, মালাকার পট্টি, শিলচর, অসমের অফিসিয়াল ওয়েবসাইট।">
 <meta name="author" content="Sri Sri Durga Bari">
 <meta name="robots" content="index, follow">
 
-<!-- Open Graph -->
 <meta property="og:site_name" content="Sri Sri Durga Bari">
 <meta property="og:title" content="Sri Sri Durga Bari | শ্রী শ্রী দুর্গা বাড়ি">
-<meta property="og:description" content="Official website of Sri Sri Durga Bari, Malakar Patty, Silchar, Assam.">
+<meta property="og:description" content="শ্রী শ্রী দুর্গা বাড়ি, মালাকার পট্টি, শিলচর, অসম।">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sri-sri-durga-mandir.github.io/website/">
+<meta property="og:url" content="https://sri-sri-durga-mandir.github.io/">
 <meta property="og:locale" content="bn_IN">
 
-<!-- Google Website Identity -->
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Sri Sri Durga Bari",
-  "alternateName": "Durga Bari",
-  "url": "https://sri-sri-durga-mandir.github.io/website/"
+ "@context":"https://schema.org",
+ "@type":"WebSite",
+ "name":"Sri Sri Durga Bari",
+ "alternateName":"শ্রী শ্রী দুর্গা বাড়ি",
+ "url":"https://sri-sri-durga-mandir.github.io/"
 }
 </script>
 
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="/website/favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
 
-body { font-family: Georgia, serif; color: white; }
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'Hind Siliguri',serif;
+    color:white;
+    background:#240600;
+    overflow-x:hidden;
+}
+
+/* INTRO ANIMATION */
+
+#intro {
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:
+      radial-gradient(circle,#7b1907,#250300 75%);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    animation:introExit 1.3s ease 4.5s forwards;
+}
+
+.intro-om {
+    font-size:100px;
+    color:#ffd36a;
+    text-shadow:
+      0 0 15px #ffbd35,
+      0 0 40px #ff8c00;
+    animation:omAppear 2s ease forwards, omGlow 2s infinite alternate;
+}
+
+.intro-decoration {
+    color:#ffca63;
+    font-size:24px;
+    letter-spacing:8px;
+    opacity:0;
+    animation:fadeIn 1.5s ease 1s forwards;
+}
+
+.intro-title {
+    font-size:clamp(30px,6vw,55px);
+    color:#ffdb91;
+    margin:20px 15px;
+    opacity:0;
+    transform:translateY(30px);
+    animation:titleAppear 1.5s ease 1.2s forwards;
+    text-shadow:0 0 15px #ff9b35;
+}
+
+.intro-subtitle {
+    font-size:18px;
+    color:#ffe7bb;
+    opacity:0;
+    animation:fadeIn 1.5s ease 2.2s forwards;
+}
+
+.intro-line {
+    height:2px;
+    width:0;
+    background:#ffd36a;
+    margin-top:25px;
+    box-shadow:0 0 12px #ffbd35;
+    animation:lineGrow 1.5s ease 2.5s forwards;
+}
+
+@keyframes omAppear {
+    from {transform:scale(.2);opacity:0;}
+    to {transform:scale(1);opacity:1;}
+}
+
+@keyframes omGlow {
+    from {text-shadow:0 0 10px #ffd36a;}
+    to {text-shadow:0 0 45px #ffbd35,0 0 75px #ff6a00;}
+}
+
+@keyframes titleAppear {
+    to {opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeIn {
+    to {opacity:1;}
+}
+
+@keyframes lineGrow {
+    to {width:180px;}
+}
+
+@keyframes introExit {
+    to {
+        opacity:0;
+        visibility:hidden;
+        pointer-events:none;
+    }
+}
+
+/* FLOATING PARTICLES */
+
+.particles {
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.particles span {
+    position:absolute;
+    bottom:-20px;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:#ffd36a;
+    box-shadow:0 0 12px #ffd36a;
+    animation:floatUp 5s linear infinite;
+}
+
+.particles span:nth-child(1){left:10%;animation-delay:0s;}
+.particles span:nth-child(2){left:25%;animation-delay:2s;}
+.particles span:nth-child(3){left:40%;animation-delay:1s;}
+.particles span:nth-child(4){left:60%;animation-delay:3s;}
+.particles span:nth-child(5){left:75%;animation-delay:1.5s;}
+.particles span:nth-child(6){left:90%;animation-delay:2.5s;}
+
+@keyframes floatUp {
+    0% {transform:translateY(0);opacity:0;}
+    20% {opacity:1;}
+    100% {transform:translateY(-100vh);opacity:0;}
+}
+
+/* MAIN WEBSITE */
 
 .hero {
-    min-height: 100vh;
+    min-height:100vh;
     background:
-        linear-gradient(hsla(0, 80%, 48%, 0.823), rgba(196, 78, 78, 0.905)),
-        url("a.jpg");
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    flex-direction: column;
+      linear-gradient(rgba(65,5,0,.75),rgba(45,4,0,.85)),
+      url("a.jpg");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    flex-direction:column;
+    animation:homeAppear 1.5s ease 4.5s both;
+}
+
+@keyframes homeAppear {
+    from {opacity:0;transform:scale(1.03);}
+    to {opacity:1;transform:scale(1);}
 }
 
 nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 25px 5%;
-    background: rgba(18, 3, 78, 0.649);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 5%;
+    background:rgba(35,5,0,.85);
+    border-bottom:1px solid rgba(255,211,106,.4);
 }
 
 .logo {
-    color: #ffd36a;
-    font-size: 23px;
-    font-weight: bold;
-    text-decoration: none;
+    color:#ffd36a;
+    font-size:23px;
+    font-weight:bold;
+    text-decoration:none;
 }
 
-.nav-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.nav-links {
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
 
-.nav-links a { color: white; text-decoration: none; font-size: 15px; }
+.nav-links a {
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:.3s;
+}
 
-.nav-links a:hover { color: #ffd36a; }
+.nav-links a:hover {
+    color:#ffd36a;
+}
 
 .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 40px 20px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
 }
 
-.om { font-size: 65px; color: #ffcf57; }
+.om {
+    font-size:65px;
+    color:#ffcf57;
+    text-shadow:0 0 20px #ffbd35;
+}
 
 h1 {
-    font-size: clamp(35px, 6vw, 62px);
-    color: #ffda80;
-    margin: 18px 0;
-    text-shadow: 2px 3px 8px black;
+    font-size:clamp(35px,6vw,62px);
+    color:#ffda80;
+    margin:18px 0;
+    text-shadow:2px 3px 8px black;
 }
 
-.ceremony { color: #ffd36a; font-size: 23px; margin: 15px 0; }
+.ceremony {
+    color:#ffd36a;
+    font-size:23px;
+    margin:15px 0;
+}
 
-.content p { font-size: 20px; line-height: 1.8; max-width: 700px; }
+.content p {
+    font-size:20px;
+    line-height:1.8;
+    max-width:700px;
+}
 
 .website-message {
-    margin-top: 30px;
-    padding: 18px 25px;
-    background: rgba(208, 176, 16, 0.853);
-    border: 2px solid #ffd36a;
-    border-radius: 15px;
-    font-size: 18px;
-    font-weight: bold;
-    animation: glow 3s infinite alternate;
+    margin-top:30px;
+    padding:18px 25px;
+    background:rgba(140,55,0,.8);
+    border:2px solid #ffd36a;
+    border-radius:15px;
+    font-size:18px;
+    font-weight:bold;
+    animation:glow 3s infinite alternate;
 }
 
 @keyframes glow {
-    from { box-shadow: 0 0 5px #ffd36a; }
-    to { box-shadow: 0 0 22px #ffd36a; }
+    from {box-shadow:0 0 5px #ffd36a;}
+    to {box-shadow:0 0 22px #ffd36a;}
 }
 
 footer {
-    text-align: center;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.75);
-    font-size: 14px;
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,.75);
+    font-size:14px;
 }
 
-@media (max-width: 750px) {
-    nav { flex-direction: column; gap: 18px; }
-    .nav-links { justify-content: center; gap: 14px; }
-    .nav-links a { font-size: 14px; }
-    .content p { font-size: 17px; }
-    .website-message { font-size: 15px; }
+@media(max-width:750px) {
+    nav {
+        flex-direction:column;
+        gap:18px;
+    }
+
+    .nav-links {
+        justify-content:center;
+        gap:14px;
+    }
+
+    .nav-links a {
+        font-size:14px;
+    }
+
+    .content p {
+        font-size:17px;
+    }
+
+    .website-message {
+        font-size:15px;
+    }
 }
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- OPENING ANIMATION -->
+
+<div id="intro">
+
+    <div class="particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="intro-om">ॐ</div>
+
+    <div class="intro-decoration">❁ ❖ ❁ ❖ ❁</div>
+
+    <h1 class="intro-title">
+        শ্রী শ্রী দুর্গা বাড়ি
+    </h1>
+
+    <p class="intro-subtitle">
+        মালাকার পট্টি • শিলচর • অসম
+    </p>
+
+    <div class="intro-line"></div>
+
+</div>
+
+<!-- MAIN HOMEPAGE -->
+
 <div class="hero">
 
     <nav>
-        <a class="logo" href="/website/">🕉 শ্রী শ্রী দুর্গা মন্দির</a>
+
+        <a class="logo" href="/">
+            🕉 শ্রী শ্রী দুর্গা বাড়ি
+        </a>
+
         <div class="nav-links">
-            <a href="/website/">HOME</a>
-            <a href="/website/mantra/">MANTRA</a>
-            <a href="/website/gallery/">GALLERY</a>
-            <a href="/website/about/">ABOUT US</a>
-            <a href="/website/video/">VIDEO</a>
-            <a href="/website/tribute/">TRIBUTE</a>
-            <a href="/website/contact/">CONTACT</a>
+            <a href="/">প্রচ্ছদ</a>
+            <a href="/mantra/">মন্ত্র</a>
+            <a href="/gallery/">আলোকচিত্র</a>
+            <a href="/about/">আমাদের সম্পর্কে</a>
+            <a href="/video/">ভিডিও</a>
+            <a href="/tribute/">শ্রদ্ধাঞ্জলি</a>
+            <a href="/contact/">যোগাযোগ</a>
         </div>
+
     </nav>
 
     <section class="content">
+
         <div class="om">ॐ</div>
+
         <div class="ceremony">❁ ❖ ❁ ❖ ❁</div>
+
         <h1>শ্রী শ্রী দুর্গা বাড়ি</h1>
-        <div class="ceremony">•১৩৩৭ বঙ্গাব্দে প্রতিষ্ঠিত | জয় মা দুর্গা</div>
+
+        <div class="ceremony">
+            ১৩৩৭ বঙ্গাব্দে প্রতিষ্ঠিত
+        </div>
+
         <p>
             ভক্তি, শান্তি ও আধ্যাত্মিকতার পবিত্র প্রাঙ্গণে
             আপনাকে স্বাগতম। মা দুর্গা সকলের জীবনে সুখ,
             সমৃদ্ধি, শক্তি ও শান্তি বর্ষণ করুন।
         </p>
-        <div class="website-message">ওয়েবসাইট দেখতে উপরে ক্লিক করুন।</div>
+
+        <div class="website-message">
+            আমাদের মন্দিরের ওয়েবসাইটে আপনাকে স্বাগতম।
+        </div>
+
     </section>
 
-    <footer>© 2026 শ্রী শ্রী দুর্গা মন্দির | Created by Binit Malakar</footer>
+    <footer>
+        © ২০২৬ শ্রী শ্রী দুর্গা বাড়ি
+        | Created by Binit Malakar
+    </footer>
 
 </div>
+
 </body>
 </html>
